@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tessellayout — Vanilla</title>
+  </head>
+  <body>
+    <main class="demo-page">
+      <header class="demo-header">
+        <h1 class="demo-title">Tessellayout</h1>
+        <p class="demo-subtitle">
+          Vanilla TypeScript example. Drag a panel header to reorder, drag a divider to resize.
+        </p>
+      </header>
+
+      <section aria-label="Layout demo">
+        <div class="demo-toolbar">
+          <button type="button" class="demo-button demo-button--primary" id="add-panel">Add panel</button>
+          <button type="button" class="demo-button" id="reset-layout">Reset</button>
+          <button type="button" class="demo-button" id="toggle-theme">Custom colors</button>
+          <span class="demo-meta" id="layout-meta"></span>
+        </div>
+
+        <div class="demo-canvas">
+          <div id="layout-root" class="demo-canvas__mount"></div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/main.ts"></script>
+  </body>
+</html>

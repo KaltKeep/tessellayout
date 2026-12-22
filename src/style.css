@@ -1,0 +1,135 @@
+/*
+ * 颜色由 createLayout / TileLayout 的 colors 配置写入根元素变量：
+ * --tessellayout-text-color、--tessellayout-border-color、--tessellayout-resize-color、
+ * --tessellayout-drag-color、--tessellayout-drop-thumb-color、--tessellayout-drop-thumb-text-color
+ * 未配置时使用默认配色：缩放蓝色 #3b82f6，拖动橘黄色 #f59e0b / #f97316。
+ */
+.tessellayout {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  box-sizing: border-box;
+  user-select: none;
+  color: var(--tessellayout-text-color, #1e293b);
+}
+
+.tessellayout [data-tessellayout-action='drop'] {
+  cursor: grab;
+}
+
+.tessellayout [data-tessellayout-action='drop']:active {
+  cursor: grabbing;
+}
+
+.tessellayout.is-readonly [data-tessellayout-action='drop'],
+.tessellayout.is-readonly [data-tessellayout-action='drop']:active {
+  cursor: default;
+}
+
+.tessellayout > .tessellayout__content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.tessellayout > .tessellayout__content > .tessellayout__drop-thumb {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100px;
+  height: 50px;
+  box-sizing: border-box;
+  z-index: 4;
+  opacity: 0.92;
+  transform: translate(-50%, -50%);
+  border-radius: 6px;
+  background-color: var(--tessellayout-drop-thumb-color, #f97316);
+  color: var(--tessellayout-drop-thumb-text-color, #ffffff);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--tessellayout-drop-thumb-color, #f97316) 30%, transparent);
+  text-align: center;
+  line-height: 50px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.tessellayout > .tessellayout__content > .tessellayout__drop-guide {
+  position: absolute;
+  z-index: 3;
+  display: none;
+  pointer-events: none;
+  background-color: var(--tessellayout-drag-color, #f59e0b);
+  box-shadow: 0 0 4px var(--tessellayout-drag-color, #f59e0b);
+  transition:
+    top 0.2s cubic-bezier(0.22, 0.61, 0.36, 1),
+    left 0.2s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.2s ease;
+}
+
+.tessellayout > .tessellayout__content > .tessellayout__row {
+  position: relative;
+  display: flex;
+  flex-flow: row nowrap;
+  box-sizing: border-box;
+  border: 1px solid var(--tessellayout-border-color, #e2e8f0);
+  border-left: none;
+}
+
+.tessellayout > .tessellayout__content > .tessellayout__row:not(:last-child) {
+  padding-bottom: 4px;
+}
+
+.tessellayout > .tessellayout__content > .tessellayout__row > .tessellayout__col {
+  position: relative;
+  height: 100%;
+  box-sizing: border-box;
+  border-right: 1px solid var(--tessellayout-border-color, #e2e8f0);
+}
+
+.tessellayout > .tessellayout__content > .tessellayout__row > .tessellayout__col > .tessellayout__cell {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  box-sizing: border-box;
+}
+
+.tessellayout > .tessellayout__content > .tessellayout__row > .tessellayout__resize,
+.tessellayout > .tessellayout__content > .tessellayout__row > .tessellayout__col > .tessellayout__resize {
+  position: absolute;
+  z-index: 2;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.tessellayout > .tessellayout__content > .tessellayout__row > .tessellayout__resize:hover,
+.tessellayout > .tessellayout__content > .tessellayout__row > .tessellayout__resize.active,
+.tessellayout > .tessellayout__content > .tessellayout__row > .tessellayout__col > .tessellayout__resize:hover,
+.tessellayout > .tessellayout__content > .tessellayout__row > .tessellayout__col > .tessellayout__resize.active {
+  background-color: var(--tessellayout-resize-color, #3b82f6);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--tessellayout-resize-color, #3b82f6) 55%, transparent);
+}
+
+.tessellayout > .tessellayout__content > .tessellayout__row > .tessellayout__resize--row {
+  top: -2px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  cursor: n-resize;
+}
+
+.tessellayout > .tessellayout__content > .tessellayout__row > .tessellayout__col > .tessellayout__resize--col {
+  top: 0;
+  left: -2px;
+  bottom: 0;
+  width: 4px;
+  cursor: w-resize;
+}
